@@ -20,7 +20,7 @@
 
 網址通常會是：
 
-`https://你的GitHub帳號.github.io/color-helper/`
+`[https://你的GitHub帳號.github.io/color-helper/](https://ericlin114514.github.io/color-helper/)`
 
 ## 手機演示
 
