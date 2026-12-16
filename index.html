@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="協助視障者辨識衣物顏色的手機網頁工具">
+  <title>衣色助手 Color Helper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <p class="eyebrow">ACCESSIBLE COLOR ASSISTANT</p>
+      <h1>衣色助手</h1>
+      <p class="subtitle">將衣物放在畫面中央，辨識顏色並以語音播報。</p>
+    </header>
+
+    <section class="camera-card" aria-label="相機辨識區">
+      <div class="camera-frame" id="cameraFrame">
+        <video id="video" autoplay playsinline muted aria-label="即時相機畫面"></video>
+        <div class="aim-frame" id="aimFrame" aria-hidden="true"><span></span></div>
+        <div class="camera-placeholder" id="placeholder">
+          <span class="camera-icon" aria-hidden="true">◎</span>
+          <strong>相機尚未開啟</strong>
+          <span>點擊下方按鈕並允許相機權限</span>
+        </div>
+      </div>
+
+      <div class="button-grid">
+        <button class="button button-primary" id="startBtn" type="button">開啟後置鏡頭</button>
+        <button class="button button-secondary" id="stopBtn" type="button" disabled>關閉相機</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite">等待開啟相機。</p>
+    </section>
+
+    <section class="result-card" aria-labelledby="resultHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">COLOR RESULT</p>
+          <h2 id="resultHeading">辨識結果</h2>
+        </div>
+        <span class="live-indicator" id="liveIndicator">尚未啟動</span>
+      </div>
+
+      <div class="result-content">
+        <div class="swatch" id="swatch" aria-label="顏色預覽"></div>
+        <div class="result-text">
+          <p class="color-name" id="colorName" aria-live="polite">尚未辨識</p>
+          <p class="color-values" id="colorValues">RGB：—<br>HEX：—</p>
+        </div>
+      </div>
+
+      <div class="button-grid">
+        <button class="button button-primary" id="captureBtn" type="button" disabled>辨識目前顏色</button>
+        <button class="button button-secondary" id="speakBtn" type="button" disabled>再播報一次</button>
+      </div>
+      <button class="voice-toggle" id="voiceToggle" type="button" aria-pressed="true">語音播報：開啟</button>
+    </section>
+
+    <section class="help-card">
+      <h2>使用小提示</h2>
+      <ul>
+        <li>盡量在光線充足、顏色自然的環境下使用。</li>
+        <li>讓想辨識的衣物布料填滿畫面中央取樣框。</li>
+        <li>花紋、陰影、反光及相機白平衡都可能影響結果。</li>
+      </ul>
+    </section>
+
+    <p class="privacy-note">影像只在此裝置的瀏覽器內分析，不會上傳至伺服器。</p>
+    <canvas id="canvas" hidden></canvas>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
