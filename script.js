@@ -34,18 +34,90 @@
     ["紫色", 130, 70, 165], ["粉紅色", 235, 145, 170], ["桃紅色", 210, 65, 125]
   ];
 
-  function classifyColor(r, g, b) {
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    const brightness = (r + g + b) / 3;
+  
+function rgbToHsv(r, g, b) {
+  r /= 255;
+  g /= 255;
+  b /= 255;
 
-    if (brightness < 42) return "黑色";
-    if (brightness > 238 && max - min < 22) return "白色";
-    if (max - min < 25) {
-      if (brightness > 185) return "淺灰色";
-      if (brightness < 90) return "深灰色";
-      return "灰色";
-    }
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+
+  let h = 0;
+
+  if (delta !== 0) {
+    if (max === r) h = 60 * (((g - b) / delta) % 6);
+    else if (max === g) h = 60 * ((b - r) / delta + 2);
+    else h = 60 * ((r - g) / delta + 4);
+  }
+
+  if (h < 0) h += 360;
+
+  const s = max === 0 ? 0 : delta / max;
+  return { h, s, v: max };
+}
+
+function classifyColor(r, g, b) {
+  const { h, s, v } = rgbToHsv(r, g, b);
+
+  // 黑、白、灰色判斷
+  if (v < 0.13) return "黑色";
+
+  if (s < 0.14) {
+    if (v > 0.90) return "白色";
+    if (v > 0.68) return "淺灰色";
+    if (v < 0.34) return "深灰色";
+    return "灰色";
+  }
+
+  // 棕色、咖啡色
+  if (h >= 12 && h < 48 && v < 0.58) {
+    return v < 0.34 ? "咖啡色" : "棕色";
+  }
+
+  let name;
+
+  // 依照 HSV 色相分類
+  if (h >= 345 || h < 12) name = "紅色";
+  else if (h < 40) name = "橘色";
+  else if (h < 68) name = "黃色";
+  else if (h < 155) name = "綠色";
+  else if (h < 195) name = "淺藍色";
+  else if (h < 255) name = "藍色";
+  else if (h < 290) name = "紫色";
+  else if (h < 345) name = "粉紅色";
+
+  // 米色
+  if (h >= 25 && h < 58 && s < 0.38 && v > 0.62) {
+    return "米色";
+  }
+
+  // 藍色深淺
+  if (name === "藍色" && v > 0.72 && s < 0.58) {
+    return "淺藍色";
+  }
+
+  if (name === "藍色" && v < 0.42) {
+    return "深藍色";
+  }
+
+  // 綠色深淺
+  if (name === "綠色" && v > 0.72 && s < 0.58) {
+    return "淺綠色";
+  }
+
+  if (name === "紅色" && v < 0.42) {
+    return "深紅色";
+  }
+
+  if (name === "橘色" && v < 0.68) {
+    return "棕色";
+  }
+
+  return name || "未知顏色";
+}
+
 
     let closestName = "未知顏色";
     let closestDistance = Infinity;
