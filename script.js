@@ -168,23 +168,60 @@ function classifyColor(r, g, b) {
     const height = video.videoHeight;
     if (!width || !height) return;
 
-    // 從影像中央取樣，縮小後計算平均 RGB，減少單一像素雜訊。
-    const sampleSize = Math.max(12, Math.floor(Math.min(width, height) * 0.12));
+   
+    // 從影像中央取樣，使用中位數減少背景與雜訊影響
+    const sampleSize = Math.max(
+      12,
+      Math.floor(Math.min(width, height) * 0.10)
+    );
+
     const x = Math.floor((width - sampleSize) / 2);
     const y = Math.floor((height - sampleSize) / 2);
-    canvas.width = 24;
-    canvas.height = 24;
-    ctx.drawImage(video, x, y, sampleSize, sampleSize, 0, 0, 24, 24);
 
-    const pixels = ctx.getImageData(0, 0, 24, 24).data;
-    let red = 0, green = 0, blue = 0, count = 0;
+    canvas.width = 32;
+    canvas.height = 32;
+
+    ctx.drawImage(
+      video,
+      x, y,
+      sampleSize, sampleSize,
+      0, 0,
+      32, 32
+    );
+
+    const pixels = ctx.getImageData(0, 0, 32, 32).data;
+
+    const reds = [];
+    const greens = [];
+    const blues = [];
+
     for (let i = 0; i < pixels.length; i += 4) {
-      red += pixels[i];
-      green += pixels[i + 1];
-      blue += pixels[i + 2];
-      count++;
+      if (pixels[i + 3] < 200) continue;
+
+      reds.push(pixels[i]);
+      greens.push(pixels[i + 1]);
+      blues.push(pixels[i + 2]);
     }
-    showColor(Math.round(red / count), Math.round(green / count), Math.round(blue / count), true);
+
+    function median(values) {
+      if (!values.length) return 0;
+
+      values.sort((a, b) => a - b);
+
+      const mid = Math.floor(values.length / 2);
+
+      return values.length % 2
+        ? values[mid]
+        : Math.round((values[mid - 1] + values[mid]) / 2);
+    }
+
+    showColor(
+      median(reds),
+      median(greens),
+      median(blues),
+      true
+    );
+
     rafId = requestAnimationFrame(readCenterColor);
   }
 
