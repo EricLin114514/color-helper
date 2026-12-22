@@ -118,19 +118,6 @@ function classifyColor(r, g, b) {
   return name || "未知顏色";
 }
 
-
-    let closestName = "未知顏色";
-    let closestDistance = Infinity;
-    for (const [name, pr, pg, pb] of palette) {
-      const distance = (r - pr) ** 2 + (g - pg) ** 2 + (b - pb) ** 2;
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestName = name;
-      }
-    }
-    return closestName;
-  }
-
   function speak(message) {
     if (!voiceEnabled) return;
     if (!("speechSynthesis" in window)) {
